@@ -14,6 +14,10 @@ services:
       - NFH_MANUAL_SOURCE=${NFH_MANUAL_SOURCE}
       - NFH_MANUAL_SOURCE_BRANCH=${NFH_MANUAL_SOURCE_BRANCH}
       - NFH_FALLBACK_LANG=${NFH_FALLBACK_LANG}
+      # Reload the manuals from the Cockpit ("Handleidingen › Nu bijwerken"). Port 8081 is only on the Docker
+      # network: Traefik routes 8080 only.
+      - NFH_ADMIN_ADDR=:8081
+      - NFH_ADMIN_TOKEN=${NFH_ADMIN_TOKEN}
     restart: unless-stopped
     volumes:
       - source:/source

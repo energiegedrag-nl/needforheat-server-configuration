@@ -31,3 +31,7 @@ Example values: `/source` or `https://github.com/<org>/<repo>`
 This environment variable is used to set the fallback language for serving the NeedForHeat manuals.
 
 Example values: `en-GB` or `nl-NL`
+
+### `NFH_ADMIN_TOKEN`
+
+The token the Cockpit must send to reload the manuals (*Handleidingen › Nu bijwerken*). Use a long random string, e.g. `openssl rand -hex 32`, and give the Cockpit stack of the same environment the same value as `MANUALS_ADMIN_TOKEN`. The admin port (8081) is only reachable on the Docker network.

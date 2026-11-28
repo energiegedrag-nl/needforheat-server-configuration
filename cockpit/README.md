@@ -92,6 +92,10 @@ Example values: `10.8.0.0/24` or `10.8.0.0/24, 192.168.1.0/24`
 
 > Read more about it in the [Traefik documentation](https://doc.traefik.io/traefik/middlewares/http/ipwhitelist/).
 
+### `MANUALS_ADMIN_TOKEN`
+
+The same value as `NFH_ADMIN_TOKEN` of the manual server stack of this environment. With it, *Handleidingen › Nu bijwerken* on the overview fetches the manuals again after a change in needforheat-manuals, without restarting the manual server.
+
 ## Using it
 
 Open `https://cockpit.energiegedrag.nl` with the WireGuard tunnel active and paste your admin token. The flash station needs Chrome or Edge (Web Serial). Flash with a full erase when a device is reused, so no measurements or settings of an earlier participant stay on it.

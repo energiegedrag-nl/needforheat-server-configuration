@@ -19,6 +19,9 @@ services:
       # The admin port of the API container of the same environment, on the Docker network "web". This port is not
       # published on the host: the Cockpit is the only way in.
       - API_UPSTREAM=http://needforheat-api-v3-tst:8082
+      # The admin port of the manual server of the same environment, for "Handleidingen › Nu bijwerken".
+      - MANUALS_UPSTREAM=http://needforheat-manual-server-tst:8081
+      - MANUALS_ADMIN_TOKEN=${MANUALS_ADMIN_TOKEN}
     volumes:
       - firmware:/usr/share/nginx/html/firmware:ro
     restart: unless-stopped

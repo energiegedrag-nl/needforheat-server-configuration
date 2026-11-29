@@ -161,21 +161,14 @@ When a `docker-compose.yml` for a stack is changed, the new configuration can be
 6. The stack will update. Wait for the notification to know that the stack was updated successfully.
 
 ## Features
-List of features ready and TODOs for future development. Ready:
+Ready:
 
 - [x] Implementing automated backup solution
 - [x] Limiting access by IPv4 address
 - [x] Ratelimiting on the API
 - [x] Further implementation of Dependabot
 
-To-do:
-- [ ] Create only docker-compose file for Traefik instead of .toml files
-- [ ] Integrated deployment of the entire NeedForHeat Server stack
-
-Optional:
-- [ ] force use of SSH tunnel to `portainer` container
-- [ ] force use of SSH tunnel to `cloudbeaver` container
-- [ ] force use of SSH tunnel to `traefik` container
+To-do: see [TODO.md](TODO.md).
 
 ## License
 

@@ -1,6 +1,6 @@
 version: "3.8"
 services:
-  twomes-manual-server-tst:
+  needforheat-manual-server-tst:
     image: ghcr.io/energiegedrag-nl/needforheat-manual-server:main
     container_name: needforheat-manual-server-tst
     labels:

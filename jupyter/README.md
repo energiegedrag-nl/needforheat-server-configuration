@@ -16,7 +16,7 @@ jupyter/docker-compose.yml
 
 ## Environment variables
 
-### `TWOMES_DB_URL`
+### `NFH_DB_URL`
 
 This environment variable is used to set the connection string which is used to connect to the NeedForHeat database.
 

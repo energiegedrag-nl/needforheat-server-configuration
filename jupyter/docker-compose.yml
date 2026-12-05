@@ -15,7 +15,7 @@ services:
     networks:
       - web
     environment:
-      - TWOMES_DB_URL=${TWOMES_DB_URL}
+      - NFH_DB_URL=${NFH_DB_URL}
       - JUPYTER_ENABLE_LAB=yes
     restart: unless-stopped
     volumes:

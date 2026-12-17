@@ -79,6 +79,8 @@ The URL's we use for our public services:
 | [API](./api/README.md)         | test        |     `api.tst.energiegedrag.nl` |
 | [Manuals](./manuals/README.md) | production  |     `manuals.energiegedrag.nl` |
 | [Manuals](./manuals/README.md) | test        | `manuals.tst.energiegedrag.nl` |
+| [Buckets](./buckets/README.md) | production  | `api.energiegedrag.nl/buckets/` |
+| [Buckets](./buckets/README.md) | test        | `api.tst.energiegedrag.nl/buckets/` |
 
 The URL's we use for system services:
 

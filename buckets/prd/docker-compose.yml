@@ -1,0 +1,78 @@
+version: "3.8"
+# The data buckets (needforheat-openhome-databuckets): static files that the apps fetch whole,
+# under https://api.energiegedrag.nl/buckets/. No login, no compression (the files are already compressed and
+# padded to equal sizes; compression would make the sizes differ again), no access log.
+services:
+  needforheat-buckets-web-prd:
+    image: nginx:1.29-alpine
+    container_name: needforheat-buckets-web-prd
+    labels:
+      - traefik.http.routers.needforheat-buckets-prd.rule=Host(`api.energiegedrag.nl`) && PathPrefix(`/buckets/`)
+      - traefik.http.routers.needforheat-buckets-prd.priority=30
+      - traefik.http.middlewares.prd-stripprefix-buckets.stripprefix.prefixes=/buckets
+      - traefik.http.routers.needforheat-buckets-prd.middlewares=prd-stripprefix-buckets
+      - traefik.http.routers.needforheat-buckets-prd.tls=true
+      - traefik.http.routers.needforheat-buckets-prd.tls.certresolver=lets-encrypt
+      - traefik.http.services.needforheat-buckets-prd.loadbalancer.server.port=8080
+    networks:
+      - web
+    command:
+      - /bin/sh
+      - -c
+      - |
+        cat > /etc/nginx/conf.d/default.conf <<'CONF'
+        server {
+          listen 8080;
+          root /srv/buckets;
+          access_log off;
+          log_not_found off;
+          error_log stderr crit;
+          gzip off;
+          autoindex off;
+          location / {
+            add_header Cache-Control "public, max-age=3600" always;
+            add_header Access-Control-Allow-Origin "*" always;
+            try_files $$uri =404;
+          }
+          location = /current/manifest.json {
+            add_header Cache-Control "no-cache" always;
+            add_header Access-Control-Allow-Origin "*" always;
+            try_files $$uri =404;
+          }
+        }
+        CONF
+        exec nginx -g 'daemon off;'
+    restart: unless-stopped
+    volumes:
+      - buckets:/srv/buckets:ro
+
+  needforheat-buckets-mirror-prd:
+    image: python:3.13-alpine
+    container_name: needforheat-buckets-mirror-prd
+    # Fetches the newest month published by the GitHub workflow of needforheat-openhome-databuckets,
+    # checks every file against its manifest and switches 'current'; checks again every
+    # NFH_BUCKETS_INTERVAL seconds. Only the standard library is needed (pip install --no-deps).
+    environment:
+      - NFH_BUCKETS_SOURCE=${NFH_BUCKETS_SOURCE:-https://github.com/energiegedrag-nl/needforheat-openhome-databuckets/archive/refs/heads/main.tar.gz}
+      - NFH_BUCKETS_REPO=${NFH_BUCKETS_REPO:-energiegedrag-nl/needforheat-openhome-databuckets}
+      - NFH_BUCKETS_KEEP=${NFH_BUCKETS_KEEP:-3}
+      - NFH_BUCKETS_INTERVAL=${NFH_BUCKETS_INTERVAL:-21600}
+    command:
+      - /bin/sh
+      - -c
+      - |
+        pip install --quiet --no-deps "$$NFH_BUCKETS_SOURCE" || exit 1
+        while true; do
+          openhome-databuckets mirror --root /srv/buckets --repo "$$NFH_BUCKETS_REPO" --keep "$$NFH_BUCKETS_KEEP" || echo "mirror failed; the current month stays"
+          sleep "$$NFH_BUCKETS_INTERVAL"
+        done
+    restart: unless-stopped
+    volumes:
+      - buckets:/srv/buckets
+
+networks:
+  web:
+    external: true
+
+volumes:
+  buckets: {}
